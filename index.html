@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arooba’s Birthday 🌻</title>
+
+<style>
+/* ---------- RESET ---------- */
+* { box-sizing: border-box; }
+
+/* ---------- BODY ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#ffe066, #ffd23f);
+  font-family: 'Poppins', sans-serif;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- FLOATING ITEMS ---------- */
+.float {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-120vh); }
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+  background: rgba(255,255,255,0.25);
+  padding: 45px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  animation: fadeIn 1s ease;
+  max-width: 90%;
+  margin: 20px 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- TEXT ---------- */
+h1 { font-size: 34px; margin-bottom: 15px; }
+h2 { font-size: 28px; }
+#countdown { font-size: 40px; font-weight: bold; }
+#birthdayText { display: none; font-size: 42px; animation: pulse 1s infinite alternate; }
+
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+/* ---------- BUTTON ---------- */
+#surpriseBtn {
+  display: none;
+  margin-top: 25px;
+  padding: 15px 35px;
+  font-size: 22px;
+  border: none;
+  border-radius: 50px;
+  background: #ff9800;
+  color: white;
+  cursor: pointer;
+  animation: bounce 1.3s infinite;
+  min-width: 200px;
+  min-height: 50px;
+}
+
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* ---------- SURPRISE PAGE ---------- */
+#surprisePage { display: none; }
+
+/* ---------- LETTER ---------- */
+.letter-icon {
+  font-size: 80px;
+  cursor: pointer;
+  margin-top: 20px;
+  animation: shake 1.5s infinite;
+  display: inline-block;
+  padding: 10px;
+}
+
+@keyframes shake { 0%,100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+
+.letter-box {
+  width: 500px;
+  max-width: 95%;
+  height: 500px;
+  max-height: 80vh;
+  background: #fff8dc;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 20px;
+  display: none;
+  animation: openLetter 1s ease forwards;
+  font-size: 16px;
+  overflow-y: auto;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.letter-box h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+@keyframes openLetter { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+/* ---------- GIFT ---------- */
+.gift {
+  font-size: 70px;
+  cursor: pointer;
+  margin-top: 30px;
+  display: inline-block;
+  padding: 10px;
+}
+
+#bigSunflower { display: none; font-size: 160px; animation: bloom 1s ease forwards; }
+
+@keyframes bloom { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 768px) {
+  .container { padding: 35px; }
+  h1, h2 { font-size: 30px; }
+  #countdown { font-size: 36px; }
+  #birthdayText { font-size: 38px; }
+  .letter-box { width: 90%; height: 400px; font-size: 16px; }
+  .float { font-size: 24px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 25px; }
+  h1, h2 { font-size: 26px; }
+  #countdown { font-size: 28px; }
+  #birthdayText { font-size: 32px; }
+  #surpriseBtn { font-size: 18px; padding: 12px 30px; min-width: 180px; }
+  .letter-icon { font-size: 70px; }
+  .gift { font-size: 60px; }
+  #bigSunflower { font-size: 120px; }
+  .letter-box { width: 95%; height: 350px; font-size: 14px; }
+  .float { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- BIRTHDAY MUSIC ---------- -->
+<audio id="birthdayAudio" loop>
+  <source src="anything.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- ---------- FLOATING BALLOONS & SUNFLOWERS ---------- -->
+<script>
+const items = ["🎈","🎈","🌻"];
+const isMobile = window.innerWidth <= 768;
+const floatCount = isMobile ? 20 : 35;
+for(let i=0; i<floatCount; i++){
+  let f = document.createElement("div");
+  f.className = "float";
+  f.innerHTML = items[Math.floor(Math.random()*items.length)];
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = (8 + Math.random()*10) + "s";
+  f.style.animationDelay = Math.random()*5 + "s";
+  document.body.appendChild(f);
+}
+</script>
+
+<!-- ---------- MAIN PAGE ---------- -->
+<div class="container" id="mainPage">
+  <h1>Counting down to Arooba’s Birthday 🎂</h1>
+  <div id="countdown"></div>
+
+  <div id="birthdayText">🎉 Happy Birthday Arooba 🌻🎂</div>
+  <button id="surpriseBtn" onclick="openSurprise()">Click for a surprise 🎁</button>
+</div>
+
+<!-- ---------- SURPRISE PAGE ---------- -->
+<div class="container" id="surprisePage">
+  <h2>Open it 💛</h2>
+
+  <div class="letter-icon" onclick="openLetter()">📄</div>
+
+  <div class="letter-box">
+    <h3>🌻 Dear Arooba 🌻</h3>
+    <p>
+      Happy Birthdayyyyyy 🥳🥳🥳🥳<br><br>
+      So umm… I wanted to do something special for your birthday but I didn’t really know what to do 😭. so yeah I just created this for you. I know it’s not that good and you honestly deserve so much more than this but I always wanted to write you a letter.<br><br>
+      even though things have changed between us you are still my Ruba 😝. what we shared during our university days was meaningful to me and I will always remember the memories we had together. <br><br>
+      I still remember the day we first met probably the best day of my life. sometimes I wish I could go back in time and relive those moments with you.<br><br>
+      I won’t write about all those memories because I don’t want to make you cry on your birthday 😔. no matter how much time passes or how much life changes you will always be special to me.<br><br>
+      I sometimes wish we could live together maybe in the mountains far away from everyone where the whole world disappears and it’s just us. there were moments with you that felt like home (You were my home).<br><br>
+      there are so many things I want to say but somehow it doesn’t feel right to say it. I just hope you achieve everything you have ever wanted. even if life keeps us apart you will always stay in my heart.<br><br>
+      may you always find happiness even if I am no longer a part of it.<br><br>
+      Yours,<br>
+      Muteeb
+    </p>
+  </div>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+  <div id="bigSunflower">🌻</div>
+</div>
+
+<!-- ---------- SCRIPTS ---------- -->
+<script>
+// ---------- 10-SECOND COUNTDOWN ----------
+let countdownTime = 10; // seconds
+
+const countdownEl = document.getElementById("countdown");
+const h1El = document.querySelector("h1");
+const birthdayTextEl = document.getElementById("birthdayText");
+const surpriseBtnEl = document.getElementById("surpriseBtn");
+
+const timer = setInterval(() => {
+  countdownEl.innerHTML = `${countdownTime}s`;
+  countdownTime--;
+
+  if (countdownTime < 0) {
+    clearInterval(timer);
+    countdownEl.style.display = "none";
+    if (h1El) h1El.style.display = "none";
+    if (birthdayTextEl) birthdayTextEl.style.display = "block";
+    if (surpriseBtnEl) surpriseBtnEl.style.display = "inline-block";
+
+    // Play birthday music
+    const audio = document.getElementById("birthdayAudio");
+    audio.play().catch(() => {
+      console.log("Autoplay blocked, will play after user interaction.");
+    });
+  }
+}, 1000);
+
+// ---------- SURPRISE FUNCTIONS ----------
+function openSurprise() {
+  const mainPage = document.getElementById("mainPage");
+  const surprisePage = document.getElementById("surprisePage");
+  if (mainPage) mainPage.style.display = "none";
+  if (surprisePage) surprisePage.style.display = "block";
+
+  // Play music on click (iOS compatible)
+  const audio = document.getElementById("birthdayAudio");
+  audio.play();
+}
+
+function openLetter() {
+  const letterBox = document.querySelector(".letter-box");
+  if (letterBox) letterBox.style.display = "block";
+}
+
+function openGift() {
+  const bigSunflower = document.getElementById("bigSunflower");
+  if (bigSunflower) bigSunflower.style.display = "block";
+}
+</script>
+
+</body>
+</html>
